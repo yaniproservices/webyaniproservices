@@ -1,0 +1,30 @@
+# robots.txt for Yani Pro Services & Travel
+# Permite a los buscadores indexar todas las páginas públicas
+
+User-agent: *
+Allow: /
+Allow: /migratorio-uscis
+Allow: /extranjeria-espana
+Allow: /consulado-cubano
+Allow: /taxes
+Allow: /mociones-pro-se
+Allow: /notary-public
+Allow: /testimonios
+Allow: /faq
+Allow: /sobre-mi
+Allow: /contacto
+Allow: /agendar-cita
+Allow: /consulta-pagada
+Allow: /servicios
+
+# Desallows (si los hay)
+Disallow: /admin/
+Disallow: /admin/*
+Disallow: /*.json$
+Disallow: /node_modules/
+
+# Sitemap
+Sitemap: https://www.yaniproservices.com/sitemap.xml
+
+# Crawl delay (opcional, para no sobrecargar el servidor)
+Crawl-delay: 1

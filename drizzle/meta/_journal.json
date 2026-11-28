@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1780731382957,
+      "tag": "0000_gifted_maelstrom",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1780731792370,
+      "tag": "0001_oval_wild_pack",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1780732818220,
+      "tag": "0002_stale_shadow_king",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1781122218862,
+      "tag": "0003_breezy_paper_doll",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1782345601237,
+      "tag": "0004_solid_prodigy",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1782346379478,
+      "tag": "0005_ancient_tomas",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1789289815461,
+      "tag": "0006_lumpy_lenny_balinger",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1789343353670,
+      "tag": "0007_pink_purifiers",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1789343480238,
+      "tag": "0008_dizzy_anita_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1789346036571,
+      "tag": "0009_living_hardball",
+      "breakpoints": true
+    }
+  ]
+}
