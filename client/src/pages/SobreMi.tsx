@@ -6,7 +6,6 @@
 import { Heart, Award, Users, Star } from "lucide-react";
 import Layout from "@/components/Layout";
 import CTASection from "@/components/CTASection";
-import ClientsCounterSection from "@/components/ClientsCounterSection";
 import { HomeOriginalIntroduction, HomeValues, HomeOriginalContactCTA } from "@/components/HomeSupportingContent";
 
 export default function SobreMi() {
@@ -140,7 +139,6 @@ export default function SobreMi() {
       {/* CTA */}
       <HomeOriginalIntroduction />
       <HomeValues />
-      <ClientsCounterSection />
       <HomeOriginalContactCTA />
       <CTASection
         title="¿Quieres que trabajemos juntos?"
