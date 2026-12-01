@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Rastreo de Pasaportes (Nube) | Yani Pro Services & Travel LLC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-lg border-b-4 border-amber-500">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-amber-500 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded uppercase tracking-wider">Odessa, TX</span>
+          <span id="cloud-status-badge" class="bg-slate-800 text-amber-300 border border-slate-700 text-xs font-semibold px-2.5 py-1 rounded">
+            Modo Local (Sin Firebase configurado)
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5">Yani Pro Services &amp; Travel LLC</h1>
+        <p class="text-slate-300 text-sm">Portal Oficial de Rastreo de Pasaportes Cubanos</p>
+      </div>
+      <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-center">
+        <button id="tab-client" onclick="switchView('client')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-900 shadow transition cursor-pointer">
+          Consulta Cliente
+        </button>
+        <button id="tab-admin" onclick="switchView('admin')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+          Panel Agencia
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- ==================== CLIENT VIEW ==================== -->
+    <section id="view-client" class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="max-w-2xl">
+          <h2 class="text-xl font-bold text-slate-900">Consulta el estado de tu pasaporte</h2>
+          <p class="text-slate-600 text-sm mt-1">Ingresa tu código de seguimiento y tus iniciales completas tal como aparecen en tu comprobante de trámite.</p>
+        </div>
+
+        <form id="search-form" onsubmit="handleSearch(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+          <div class="sm:col-span-5">
+            <label for="input-code" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              1. Código de Trámite
+            </label>
+            <input
+              type="text"
+              id="input-code"
+              placeholder="Ej: PR-12345"
+              required
+              oninput="this.value = this.value.toUpperCase().trim()"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none font-mono text-base uppercase"
+            />
+          </div>
+
+          <div class="sm:col-span-7">
+            <label for="input-initials" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              2. Iniciales Completas (Sin tildes ni caracteres especiales)
+            </label>
+            <input
+              type="text"
+              id="input-initials"
+              placeholder="Ej: MPG o LMLM"
+              required
+              oninput="this.value = cleanInitials(this.value)"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none font-mono text-base uppercase"
+            />
+          </div>
+
+          <div class="sm:col-span-12 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+            <strong>Nota importante:</strong> No escriba tildes ni caracteres especiales (como Ñ, á, é, í, ó, ú). Si tiene dos nombres, incluya las iniciales de <strong>sus dos nombres y sus dos apellidos</strong>.<br>
+            <span class="text-amber-800">• Ejemplo 1: <strong>Maria Perez Garcia</strong> &rarr; <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">MPG</code></span><br>
+            <span class="text-amber-800">• Ejemplo 2: <strong>Luisa Maria Lopez Munoz</strong> &rarr; <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">LMLM</code></span>
+          </div>
+
+          <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="submit" id="btn-search" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl shadow transition cursor-pointer">
+              Consultar Progreso
+            </button>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="text-slate-500 self-center">Probar ejemplos:</span>
+              <button type="button" onclick="fillExample('PR-12345', 'LMLM')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition cursor-pointer">
+                PR-12345 / LMLM
+              </button>
+              <button type="button" onclick="fillExample('PR-12346', 'MPG')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition cursor-pointer">
+                PR-12346 / MPG
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Error Alert -->
+      <div id="search-error" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-2xl p-5 flex items-start gap-3">
+        <span class="text-xl">⚠️</span>
+        <div>
+          <h3 class="font-bold text-sm">No encontramos un trámite con esos datos</h3>
+          <p class="text-xs mt-1 text-red-700">Verifica que el código (ej. <strong>PR-12345</strong>) y las iniciales de todos tus nombres y apellidos (sin tildes ni caracteres especiales) estén escritos correctamente. Si necesitas ayuda, escríbenos por WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="result-card" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span id="res-code" class="font-mono text-sm font-extrabold bg-amber-500 text-slate-900 px-3 py-1 rounded-lg">PR-12345</span>
+              <span id="res-initials" class="font-mono text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">Iniciales: LMLM</span>
+            </div>
+            <h3 id="res-name" class="text-xl font-bold mt-2">Luisa Maria Lopez Munoz</h3>
+            <p id="res-type" class="text-slate-300 text-sm">Renovación Adulto (10 años)</p>
+          </div>
+          <div class="sm:text-right bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-700">
+            <span class="block text-xs text-slate-400 uppercase tracking-wider">Última actualización</span>
+            <span id="res-updated" class="font-semibold text-sm text-amber-400">25/11/2026</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Agency Note -->
+          <div id="res-note-box" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-800">Mensaje de Yani Pro Services &amp; Travel LLC</span>
+            <p id="res-note" class="text-sm text-emerald-950 mt-1 font-medium">Su pasaporte ya fue recibido en nuestra oficina en Odessa.</p>
+          </div>
+
+          <!-- 9 Stages Progress Bar & Timeline -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Progreso del Trámite (9 Etapas)</span>
+              <span id="res-step-counter" class="text-xs font-extrabold text-amber-600">Etapa 7 de 9</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden mb-6">
+              <div id="res-progress-bar" class="bg-emerald-600 h-3 rounded-full transition-all duration-500" style="width: 77%"></div>
+            </div>
+
+            <ol id="timeline-list" class="space-y-3"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN VIEW ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+
+      <!-- Admin Login -->
+      <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
+        <div class="w-12 h-12 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mx-auto text-xl font-bold">🔒</div>
+        <h2 class="text-xl font-bold text-slate-900 mt-3">Acceso Privado de Agencia</h2>
+        <p class="text-sm text-slate-600 mt-1">Ingresa tu PIN de administradora para gestionar expedientes y configurar la sincronización en la nube.</p>
+        <form onsubmit="handleAdminLogin(event)" class="mt-5 space-y-3">
+          <input
+            type="password"
+            id="admin-pin-input"
+            placeholder="Ingresa tu PIN"
+            required
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:border-amber-500 outline-none"
+          />
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition cursor-pointer">
+            Entrar al Panel
+          </button>
+        </form>
+        <p class="text-xs text-slate-400 mt-4">PIN inicial de demostración: <strong class="text-slate-600">2026</strong> (puedes cambiarlo dentro del panel)</p>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <!-- Top Bar -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Panel de Control de Pasaportes</h2>
+              <span id="save-toast" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✓ Guardado</span>
+            </div>
+            <p id="storage-mode-desc" class="text-xs text-slate-500 mt-0.5">Actualmente guardando en este navegador. Conecta Firebase abajo para sincronización en vivo con tus clientes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleFirebaseModal()" class="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+              ☁️ Configurar Firebase Nube
+            </button>
+            <button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+              ⬇ Respaldar
+            </button>
+            <label class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+              ⬆ Restaurar
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+            <button onclick="changePin()" class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold cursor-pointer">
+              Cambiar PIN
+            </button>
+            <button onclick="logoutAdmin()" class="px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">
+              Salir
+            </button>
+          </div>
+        </div>
+
+        <!-- Firebase Setup Box (Collapsible) -->
+        <div id="firebase-config-panel" class="hidden bg-sky-50 border-2 border-sky-200 rounded-2xl p-6 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-sky-950">Conexión a Firebase Firestore (Sincronización en Tiempo Real)</h3>
+              <p class="text-xs text-sky-800 mt-1">Pega aquí la configuración de tu proyecto gratuito de Firebase para que cualquier cambio que hagas en tu oficina aparezca al instante en el teléfono de tus clientes.</p>
+            </div>
+            <button onclick="toggleFirebaseModal()" class="text-sky-700 hover:text-sky-950 font-bold text-sm cursor-pointer">✕ Cerrar</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-sky-900 mb-1">apiKey</label>
+              <input type="text" id="fb-apiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg border border-sky-300 bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-sky-900 mb-1">authDomain</label>
+              <input type="text" id="fb-authDomain" placeholder="tu-proyecto.firebaseapp.com" class="w-full px-3 py-2 rounded-lg border border-sky-300 bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-sky-900 mb-1">projectId</label>
+              <input type="text" id="fb-projectId" placeholder="tu-proyecto-id" class="w-full px-3 py-2 rounded-lg border border-sky-300 bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-sky-900 mb-1">appId</label>
+              <input type="text" id="fb-appId" placeholder="1:123456789:web:abcdef" class="w-full px-3 py-2 rounded-lg border border-sky-300 bg-white font-mono" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p class="text-[11px] text-sky-800">Nota: En Firebase Console &gt; Firestore Database &gt; Reglas, asegúrate de habilitar lectura/escritura para la colección <code class="bg-sky-100 px-1 rounded font-bold">pasaportes</code>.</p>
+            <div class="flex gap-2">
+              <button type="button" onclick="disconnectFirebase()" class="px-3.5 py-2 rounded-xl bg-white border border-sky-300 text-sky-800 text-xs font-semibold hover:bg-sky-100 cursor-pointer">
+                Usar Modo Local
+              </button>
+              <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow cursor-pointer">
+                Conectar y Sincronizar Ahora
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add New Passport Form -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-base font-bold text-slate-900 mb-4">+ Registrar Nuevo Pasaporte</h3>
+          <form id="add-record-form" onsubmit="handleAddRecord(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Código de Trámite</label>
+              <input type="text" id="new-code" placeholder="PR-12347" required oninput="this.value = this.value.toUpperCase().trim()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono text-sm uppercase" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nombre Completo del Cliente</label>
+              <input type="text" id="new-name" placeholder="Ej: Luisa Maria Lopez Munoz" required oninput="autoGenerateInitials(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Iniciales (Sin tildes ni símbolos)</label>
+              <input type="text" id="new-initials" placeholder="LMLM" required oninput="this.value = cleanInitials(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono text-sm uppercase bg-slate-50" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Correo Electrónico (Opcional)</label>
+              <input type="email" id="new-email" placeholder="cliente@email.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Trámite</label>
+              <select id="new-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Renovación Adulto (10 años)">Renovación Adulto (10 años)</option>
+                <option value="Primera Vez Adulto">Primera Vez Adulto</option>
+                <option value="Primera Vez / Menor de Edad">Primera Vez / Menor de Edad</option>
+                <option value="Renovación Menor (5 años)">Renovación Menor (5 años)</option>
+                <option value="HE-11 / Habilitación">HE-11 / Habilitación</option>
+                <option value="Documento de Viaje / Autorizo">Documento de Viaje / Autorizo</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Etapa Inicial</label>
+              <select id="new-stage" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div class="sm:col-span-12">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nota visible para el cliente</label>
+              <input type="text" id="new-note" placeholder="Ej: Documentación recibida y verificada." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-12 flex justify-end">
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition cursor-pointer">
+                Guardar Trámite
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Records List -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold text-slate-900">Expedientes Activos (<span id="records-count">0</span>)</h3>
+            <input type="text" id="admin-filter" onkeyup="renderAdminList()" placeholder="Buscar por código, nombre, email o iniciales..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-80" />
+          </div>
+          <div id="admin-records-container" class="space-y-4"></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 text-center border-t border-slate-800">
+    &copy; 2026 Yani Pro Services &amp; Travel LLC &bull; Odessa, Texas &bull; Portal de Seguimiento de Pasaportes
+  </footer>
+
+  <!-- Firebase Modular SDK + Application Logic -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const STAGES = [
+      "Pendiente de revisión",
+      "En revisión",
+      "Listo para enviar",
+      "Enviado al consulado",
+      "Recibido por el consulado",
+      "Listo para entrega desde el consulado",
+      "Recibido en mi oficina",
+      "Listo para entrega al cliente",
+      "Recibido por el cliente"
+    ];
+
+    const STORAGE_KEY = "yani_pro_passports_v1";
+    const PIN_KEY = "yani_pro_admin_pin_v1";
+    const FB_CONFIG_KEY = "yani_pro_firebase_config_v1";
+
+    const HARDCODED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBJSQvqwrunpL84dfTMkIpp-rNxQDvLgOM",
+      authDomain: "ypst-pasaportes.firebaseapp.com",
+      projectId: "ypst-pasaportes",
+      appId: "1:320769872568:web:ff0a9a99bcfa3556549a4d"
+    };
+
+    const DEFAULT_RECORDS = [
+      {
+        code: "PR-12345",
+        name: "Luisa Maria Lopez Munoz",
+        initials: "LMLM",
+        email: "",
+        type: "Renovación Adulto (10 años)",
+        stageIndex: 6,
+        note: "Su pasaporte ya llegó a nuestra oficina en Odessa. Estamos verificando los datos antes de coordinar su entrega.",
+        updatedAt: "25/11/2026"
+      },
+      {
+        code: "PR-12346",
+        name: "Maria Perez Garcia",
+        initials: "MPG",
+        email: "",
+        type: "Primera Vez Adulto",
+        stageIndex: 4,
+        note: "El consulado confirmó la recepción de su expediente. En espera de emisión.",
+        updatedAt: "22/11/2026"
+      }
+    ];
+
+    let db = null;
+    let isCloudMode = false;
+    let cachedRecords = [];
+    let unsubscribeSnapshot = null;
+
+    function cleanInitials(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z]/g, "")
+        .toUpperCase();
+    }
+    window.cleanInitials = cleanInitials;
+
+    window.autoGenerateInitials = function(fullName) {
+      const cleaned = fullName
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z\s]/g, "")
+        .trim();
+      if (!cleaned) {
+        document.getElementById("new-initials").value = "";
+        return;
+      }
+      const words = cleaned.split(/\s+/);
+      const initials = words.map(w => w[0]).join("").toUpperCase();
+      document.getElementById("new-initials").value = initials;
+    };
+
+    function todayFormatted() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function showSaveToast(msg = "✓ Guardado en la nube") {
+      const toast = document.getElementById("save-toast");
+      if (!toast) return;
+      toast.textContent = isCloudMode ? msg : "✓ Guardado localmente";
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    // Local Storage helpers
+    function getLocalRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_RECORDS));
+        return [...DEFAULT_RECORDS];
+      }
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_RECORDS];
+      }
+    }
+
+    function saveLocalRecords(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      cachedRecords = list;
+    }
+
+    // Initialize Firebase if config exists
+    async function initCloudConnection() {
+      let cfg = HARDCODED_FIREBASE_CONFIG;
+      if (!cfg) {
+        const saved = localStorage.getItem(FB_CONFIG_KEY);
+        if (saved) {
+          try { cfg = JSON.parse(saved); } catch (e) { cfg = null; }
+        }
+      }
+
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        isCloudMode = false;
+        cachedRecords = getLocalRecords();
+        updateCloudUI(false);
+        return;
+      }
+
+      try {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        for (const existing of getApps()) {
+          await deleteApp(existing);
+        }
+        const app = initializeApp(cfg);
+        db = getFirestore(app);
+        isCloudMode = true;
+        updateCloudUI(true, cfg.projectId);
+
+        const colRef = collection(db, "pasaportes");
+        const snap = await getDocs(colRef);
+        if (snap.empty) {
+          for (const rec of DEFAULT_RECORDS) {
+            await setDoc(doc(db, "pasaportes", rec.code), rec);
+          }
+        }
+
+        unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => list.push(docSnap.data()));
+          cachedRecords = list;
+          if (!document.getElementById("admin-dashboard").classList.contains("hidden")) {
+            renderAdminList();
+          }
+        });
+      } catch (err) {
+        console.error("Error conectando Firebase:", err);
+        alert("No se pudo conectar con Firebase. Verifica que apiKey y projectId sean correctos y que Firestore esté activo.");
+        isCloudMode = false;
+        cachedRecords = getLocalRecords();
+        updateCloudUI(false);
+      }
+    }
+
+    function updateCloudUI(connected, projectId = "") {
+      const badge = document.getElementById("cloud-status-badge");
+      const desc = document.getElementById("storage-mode-desc");
+      if (connected) {
+        badge.className = "bg-emerald-900/80 text-emerald-300 border border-emerald-600 text-xs font-bold px-2.5 py-1 rounded";
+        badge.textContent = `● Nube Activa (${projectId})`;
+        if (desc) desc.textContent = `Sincronizado en tiempo real con Firebase Firestore (${projectId}). Tus clientes ven los cambios al instante.`;
+      } else {
+        badge.className = "bg-slate-800 text-amber-300 border border-slate-700 text-xs font-semibold px-2.5 py-1 rounded";
+        badge.textContent = "Modo Local (Sin Firebase configurado)";
+        if (desc) desc.textContent = "Actualmente guardando en este navegador. Haz clic en 'Configurar Firebase Nube' para sincronizar en vivo con tus clientes.";
+      }
+    }
+
+    window.toggleFirebaseModal = function() {
+      const panel = document.getElementById("firebase-config-panel");
+      panel.classList.toggle("hidden");
+      const saved = localStorage.getItem(FB_CONFIG_KEY);
+      if (saved) {
+        try {
+          const cfg = JSON.parse(saved);
+          document.getElementById("fb-apiKey").value = cfg.apiKey || "";
+          document.getElementById("fb-authDomain").value = cfg.authDomain || "";
+          document.getElementById("fb-projectId").value = cfg.projectId || "";
+          document.getElementById("fb-appId").value = cfg.appId || "";
+        } catch (e) {}
+      }
+    };
+
+    window.saveFirebaseConfig = async function() {
+      const cfg = {
+        apiKey: document.getElementById("fb-apiKey").value.trim(),
+        authDomain: document.getElementById("fb-authDomain").value.trim(),
+        projectId: document.getElementById("fb-projectId").value.trim(),
+        appId: document.getElementById("fb-appId").value.trim()
+      };
+      if (!cfg.apiKey || !cfg.projectId) {
+        alert("Por favor ingresa al menos apiKey y projectId.");
+        return;
+      }
+      localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg));
+      await initCloudConnection();
+      document.getElementById("firebase-config-panel").classList.add("hidden");
+      showSaveToast("✓ Conectado a Firebase");
+    };
+
+    window.disconnectFirebase = async function() {
+      localStorage.removeItem(FB_CONFIG_KEY);
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      isCloudMode = false;
+      db = null;
+      cachedRecords = getLocalRecords();
+      updateCloudUI(false);
+      renderAdminList();
+      document.getElementById("firebase-config-panel").classList.add("hidden");
+    };
+
+    // Navigation
+    window.switchView = function(view) {
+      const clientSec = document.getElementById("view-client");
+      const adminSec = document.getElementById("view-admin");
+      const tabClient = document.getElementById("tab-client");
+      const tabAdmin = document.getElementById("tab-admin");
+
+      if (view === "client") {
+        clientSec.classList.remove("hidden");
+        adminSec.classList.add("hidden");
+        tabClient.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-900 shadow transition cursor-pointer";
+        tabAdmin.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer";
+      } else {
+        clientSec.classList.add("hidden");
+        adminSec.classList.remove("hidden");
+        tabAdmin.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-900 shadow transition cursor-pointer";
+        tabClient.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer";
+      }
+    };
+
+    // Client Search
+    window.fillExample = function(code, initials) {
+      document.getElementById("input-code").value = code;
+      document.getElementById("input-initials").value = initials;
+      window.handleSearch(new Event("submit"));
+    };
+
+    window.handleSearch = function(e) {
+      e.preventDefault();
+      const codeInput = document.getElementById("input-code").value.trim().toUpperCase();
+      const initialsInput = cleanInitials(document.getElementById("input-initials").value);
+      document.getElementById("input-initials").value = initialsInput;
+
+      const records = isCloudMode ? cachedRecords : getLocalRecords();
+      const match = records.find(r => r.code.toUpperCase() === codeInput && cleanInitials(r.initials) === initialsInput);
+
+      const errBox = document.getElementById("search-error");
+      const resCard = document.getElementById("result-card");
+
+      if (!match) {
+        errBox.classList.remove("hidden");
+        resCard.classList.add("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      resCard.classList.remove("hidden");
+
+      document.getElementById("res-code").textContent = match.code;
+      document.getElementById("res-initials").textContent = `Iniciales: ${match.initials}`;
+      document.getElementById("res-name").textContent = match.name;
+      document.getElementById("res-type").textContent = match.type;
+      document.getElementById("res-updated").textContent = match.updatedAt;
+      document.getElementById("res-note").textContent = match.note || "Su trámite avanza conforme al proceso establecido.";
+
+      const stepNum = match.stageIndex + 1;
+      const pct = Math.round((stepNum / STAGES.length) * 100);
+      document.getElementById("res-step-counter").textContent = `Etapa ${stepNum} de ${STAGES.length}`;
+      document.getElementById("res-progress-bar").style.width = `${pct}%`;
+
+      const timeline = document.getElementById("timeline-list");
+      timeline.innerHTML = "";
+
+      STAGES.forEach((label, idx) => {
+        const isDone = idx < match.stageIndex;
+        const isCurrent = idx === match.stageIndex;
+        const li = document.createElement("li");
+
+        let boxClass = "border-slate-200 bg-slate-50 text-slate-400";
+        let badgeHtml = `<span class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">${idx + 1}</span>`;
+        let statusTag = "";
+
+        if (isDone) {
+          boxClass = "border-emerald-200 bg-emerald-50/70 text-emerald-950";
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">✓</span>`;
+          statusTag = `<span class="text-xs font-semibold text-emerald-700">Completado</span>`;
+        } else if (isCurrent) {
+          boxClass = "border-amber-400 bg-amber-50 text-slate-900 shadow-sm ring-2 ring-amber-200";
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-amber-500 text-slate-900 text-xs font-extrabold flex items-center justify-center pulse-ring">${idx + 1}</span>`;
+          statusTag = `<span class="text-xs font-extrabold bg-amber-500 text-slate-900 px-2.5 py-0.5 rounded-full uppercase">Etapa Actual</span>`;
+        }
+
+        li.className = `flex items-center justify-between p-3.5 rounded-xl border ${boxClass} transition`;
+        li.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${badgeHtml}
+            <span class="text-sm ${isCurrent ? 'font-extrabold' : isDone ? 'font-semibold' : 'font-medium'}">${label}</span>
+          </div>
+          <div>${statusTag}</div>
+        `;
+        timeline.appendChild(li);
+      });
+    };
+
+    // Admin Functions
+    function populateStageSelect(selectEl, selectedIdx = 0) {
+      selectEl.innerHTML = "";
+      STAGES.forEach((st, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${st}`;
+        if (idx === selectedIdx) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(PIN_KEY) || "2026";
+    }
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const pin = document.getElementById("admin-pin-input").value;
+      if (pin === getAdminPin()) {
+        document.getElementById("admin-login-box").classList.add("hidden");
+        document.getElementById("admin-dashboard").classList.remove("hidden");
+        document.getElementById("admin-pin-input").value = "";
+        suggestNextCode();
+        renderAdminList();
+      } else {
+        alert("PIN incorrecto. Intenta nuevamente.");
+      }
+    };
+
+    window.logoutAdmin = function() {
+      document.getElementById("admin-dashboard").classList.add("hidden");
+      document.getElementById("admin-login-box").classList.remove("hidden");
+    };
+
+    window.changePin = function() {
+      const nuevo = prompt("Escribe el nuevo PIN numérico o clave para el Panel de Agencia:");
+      if (nuevo && nuevo.trim().length >= 4) {
+        localStorage.setItem(PIN_KEY, nuevo.trim());
+        alert("PIN actualizado correctamente.");
+      } else if (nuevo !== null) {
+        alert("El PIN debe tener al menos 4 caracteres.");
+      }
+    };
+
+    function suggestNextCode() {
+      const records = isCloudMode ? cachedRecords : getLocalRecords();
+      let maxNum = 12344;
+      records.forEach(r => {
+        const m = r.code.match(/^PR-(\d+)$/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      document.getElementById("new-code").value = `PR-${maxNum + 1}`;
+    }
+
+    window.handleAddRecord = async function(e) {
+      e.preventDefault();
+      const code = document.getElementById("new-code").value.trim().toUpperCase();
+      const name = document.getElementById("new-name").value.trim();
+      const initials = cleanInitials(document.getElementById("new-initials").value);
+      const email = document.getElementById("new-email").value.trim();
+      const type = document.getElementById("new-type").value;
+      const stageIndex = parseInt(document.getElementById("new-stage").value, 10);
+      const note = document.getElementById("new-note").value.trim();
+
+      const records = isCloudMode ? cachedRecords : getLocalRecords();
+      if (records.some(r => r.code.toUpperCase() === code)) {
+        alert(`Ya existe un trámite con el código ${code}. Usa otro código.`);
+        return;
+      }
+
+      const newRec = {
+        code,
+        name,
+        initials,
+        email,
+        type,
+        stageIndex,
+        note: note || `Trámite en etapa: ${STAGES[stageIndex]}.`,
+        updatedAt: todayFormatted()
+      };
+
+      if (isCloudMode && db) {
+        await setDoc(doc(db, "pasaportes", code), newRec);
+      } else {
+        records.unshift(newRec);
+        saveLocalRecords(records);
+        renderAdminList();
+      }
+
+      showSaveToast();
+      document.getElementById("add-record-form").reset();
+      populateStageSelect(document.getElementById("new-stage"), 0);
+      suggestNextCode();
+    };
+
+    window.updateRecordStage = async function(code, newStageIdx) {
+      const stageIndex = parseInt(newStageIdx, 10);
+      const updatedAt = todayFormatted();
+      if (isCloudMode && db) {
+        await updateDoc(doc(db, "pasaportes", code), { stageIndex, updatedAt });
+      } else {
+        const records = getLocalRecords();
+        const idx = records.findIndex(r => r.code === code);
+        if (idx !== -1) {
+          records[idx].stageIndex = stageIndex;
+          records[idx].updatedAt = updatedAt;
+          saveLocalRecords(records);
+          renderAdminList();
+        }
+      }
+      showSaveToast();
+    };
+
+    window.updateRecordEmail = async function(code, newEmail) {
+      const email = newEmail.trim();
+      if (isCloudMode && db) {
+        await updateDoc(doc(db, "pasaportes", code), { email });
+      } else {
+        const records = getLocalRecords();
+        const idx = records.findIndex(r => r.code === code);
+        if (idx !== -1) {
+          records[idx].email = email;
+          saveLocalRecords(records);
+          renderAdminList();
+        }
+      }
+      showSaveToast();
+    };
+
+    window.updateRecordNote = async function(code, newNote) {
+      const updatedAt = todayFormatted();
+      if (isCloudMode && db) {
+        await updateDoc(doc(db, "pasaportes", code), { note: newNote, updatedAt });
+      } else {
+        const records = getLocalRecords();
+        const idx = records.findIndex(r => r.code === code);
+        if (idx !== -1) {
+          records[idx].note = newNote;
+          records[idx].updatedAt = updatedAt;
+          saveLocalRecords(records);
+        }
+      }
+      showSaveToast();
+    };
+
+    window.notifyByEmail = function(code) {
+      const source = isCloudMode ? cachedRecords : getLocalRecords();
+      const rec = source.find(r => r.code === code);
+      if (!rec) return;
+
+      if (!rec.email || !rec.email.trim()) {
+        alert("Primero escribe el correo electrónico del cliente en la casilla Email de este expediente.");
+        return;
+      }
+
+      const stageName = STAGES[rec.stageIndex] || "";
+      const stepNum = rec.stageIndex + 1;
+      const portalUrl = window.location.href.startsWith("http")
+        ? window.location.href.split("#")[0]
+        : "https://yaniproservices.com";
+
+      const subject = `Actualización de su Trámite de Pasaporte (${rec.code}) - Yani Pro Services & Travel LLC`;
+      const body =
+`Hola ${rec.name},
+
+Le informamos que su trámite de pasaporte (${rec.type}) con código ${rec.code} ha sido actualizado:
+
+• Estado actual: Etapa ${stepNum} de ${STAGES.length} — ${stageName}
+• Mensaje de la agencia: ${rec.note || "Su trámite avanza conforme al proceso establecido."}
+
+Puede consultar el progreso detallado en cualquier momento en nuestro portal oficial ingresando su código (${rec.code}) y sus iniciales (${rec.initials}):
+${portalUrl}
+
+Atentamente,
+Yani Pro Services & Travel LLC
+Odessa, Texas`;
+
+      const mailtoLink = `mailto:${encodeURIComponent(rec.email.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+    };
+
+    window.deleteRecord = async function(code) {
+      if (!confirm(`¿Seguro que deseas eliminar el expediente ${code}?`)) return;
+      if (isCloudMode && db) {
+        await deleteDoc(doc(db, "pasaportes", code));
+      } else {
+        const records = getLocalRecords().filter(r => r.code !== code);
+        saveLocalRecords(records);
+        renderAdminList();
+      }
+      showSaveToast("✓ Eliminado");
+    };
+
+    function renderAdminList() {
+      const filter = (document.getElementById("admin-filter").value || "").toLowerCase();
+      const source = isCloudMode ? cachedRecords : getLocalRecords();
+      const records = source.filter(r =>
+        r.code.toLowerCase().includes(filter) ||
+        r.name.toLowerCase().includes(filter) ||
+        r.initials.toLowerCase().includes(filter) ||
+        (r.email && r.email.toLowerCase().includes(filter))
+      );
+
+      document.getElementById("records-count").textContent = records.length;
+      const container = document.getElementById("admin-records-container");
+      container.innerHTML = "";
+
+      records.forEach(rec => {
+        const card = document.createElement("div");
+        card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-3";
+
+        const optionsHtml = STAGES.map((st, idx) =>
+          `<option value="${idx}" ${idx === rec.stageIndex ? "selected" : ""}>${idx + 1}. ${st}</option>`
+        ).join("");
+
+        const hasEmail = rec.email && rec.email.trim().length > 0;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono font-extrabold text-sm bg-slate-900 text-amber-400 px-2.5 py-1 rounded">${rec.code}</span>
+              <span class="font-mono font-bold text-xs bg-slate-200 text-slate-800 px-2 py-1 rounded ml-1">Iniciales: ${rec.initials}</span>
+              <span class="font-bold text-slate-900 text-sm ml-2">${rec.name}</span>
+              <span class="text-xs text-slate-500 ml-2">(${rec.type})</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-500 mr-1">Actualizado: <strong>${rec.updatedAt}</strong></span>
+              <button onclick="notifyByEmail('${rec.code}')" class="px-3 py-1.5 rounded-lg ${hasEmail ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'} text-xs font-bold shadow-sm transition cursor-pointer">
+                ✉️ Notificar por Email
+              </button>
+              <button onclick="deleteRecord('${rec.code}')" class="text-xs text-red-600 hover:underline font-semibold ml-1 cursor-pointer">Eliminar</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Etapa Actual (Cambio rápido)</label>
+              <select onchange="updateRecordStage('${rec.code}', this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Email del Cliente</label>
+              <input type="email" placeholder="cliente@email.com" value="${(rec.email || "").replace(/"/g, '&quot;')}" onchange="updateRecordEmail('${rec.code}', this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nota visible para el cliente</label>
+              <input type="text" value="${(rec.note || "").replace(/"/g, '&quot;')}" onchange="updateRecordNote('${rec.code}', this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+    window.renderAdminList = renderAdminList;
+
+    window.exportBackup = function() {
+      const list = isCloudMode ? cachedRecords : getLocalRecords();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(list, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `Respaldo_Pasaportes_YaniPro_${todayFormatted().replace(/\//g, "-")}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    window.importBackup = async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            if (isCloudMode && db) {
+              for (const rec of parsed) {
+                await setDoc(doc(db, "pasaportes", rec.code), rec);
+              }
+            } else {
+              saveLocalRecords(parsed);
+              renderAdminList();
+            }
+            showSaveToast("✓ Datos restaurados");
+          }
+        } catch (err) {
+          alert("Archivo de respaldo no válido.");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Init
+    populateStageSelect(document.getElementById("new-stage"), 0);
+    initCloudConnection();
+  </script>
+</body>
+</html>
