@@ -176,7 +176,7 @@
             Entrar al Panel
           </button>
         </form>
-        <p class="text-xs text-slate-400 mt-4">PIN inicial de demostración: <strong class="text-slate-600">2026</strong> (puedes cambiarlo dentro del panel)</p>
+
       </div>
 
       <!-- Admin Dashboard -->
@@ -654,7 +654,7 @@
     }
 
     function getAdminPin() {
-      return localStorage.getItem(PIN_KEY) || "2026";
+      return localStorage.getItem(PIN_KEY) || "0387";
     }
 
     window.handleAdminLogin = function(e) {
