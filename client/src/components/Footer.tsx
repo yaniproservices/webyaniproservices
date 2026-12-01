@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="min-w-0">
             <Link href="/" className="site-footer-logo inline-flex min-h-[48px] items-center rounded-lg no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E]">
               <img
-                src="/manus-storage/yani-logo_5cfe67f9.png"
+                src="/logo.jpeg"
                 alt="Yani Pro Services & Travel"
                 loading="lazy"
                 decoding="async"

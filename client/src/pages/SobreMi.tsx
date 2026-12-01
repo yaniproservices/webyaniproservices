@@ -18,7 +18,7 @@ export default function SobreMi() {
             {/* Portrait */}
             <div className="relative">
               <img
-                src="/manus-storage/yani-blue-optimized_a8898391.webp"
+                src="/yani.jpg"
                 alt="Yani — Fundadora de Yani Pro Services & Travel LLC"
                 width={1000}
                 height={1000}

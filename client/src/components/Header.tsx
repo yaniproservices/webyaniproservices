@@ -158,7 +158,7 @@ export default function Header() {
       <div className="site-header-inner mx-auto flex h-[80px] w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4">
         <Link href="/" onClick={closeNavigation} className={`site-header-logo flex min-h-[48px] min-w-0 shrink-0 items-center rounded-lg no-underline ${focusClass}`}>
           <img
-            src="/manus-storage/yani-logo_5cfe67f9.png"
+            src="/logo.jpeg"
             alt="Yani Pro Services & Travel"
             decoding="async"
             className="h-12 w-auto max-w-[180px] object-contain sm:max-w-[200px]"
