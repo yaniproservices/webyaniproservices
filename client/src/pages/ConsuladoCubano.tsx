@@ -72,7 +72,7 @@ export default function ConsuladoCubano() {
                 Sé lo importante que es tener tus documentos en orden, especialmente cuando se trata de tu familia en Cuba. Trabajo con cuidado y urgencia.
               </p><div className="mt-8 flex flex-wrap gap-4">
   <a
-    href="/pasaportes.html"
+    href="/pasaportes"
     target="_blank"
     rel="noopener noreferrer"
     className="inline-flex items-center justify-center rounded-xl bg-[#F1BB4C] px-6 py-3.5 text-sm font-bold text-[#001A5E] shadow-md transition hover:bg-[#e0aa3b]"
