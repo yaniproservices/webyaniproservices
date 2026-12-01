@@ -24,7 +24,7 @@
   <header class="bg-slate-900 text-white shadow-lg border-b-4 border-amber-500">
     <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <div class="flex flex-wrap items-center gap-2">
+       <div class="hidden flex flex-wrap items-center gap-2">
           <span class="bg-amber-500 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded uppercase tracking-wider">Odessa, TX</span>
           <span id="cloud-status-badge" class="bg-slate-800 text-amber-300 border border-slate-700 text-xs font-semibold px-2.5 py-1 rounded">
             Modo Local (Sin Firebase configurado)
@@ -84,25 +84,10 @@
             />
           </div>
 
-          <div class="sm:col-span-12 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
-            <strong>Nota importante:</strong> No escriba tildes ni caracteres especiales (como Ñ, á, é, í, ó, ú). Si tiene dos nombres, incluya las iniciales de <strong>sus dos nombres y sus dos apellidos</strong>.<br>
-            <span class="text-amber-800">• Ejemplo 1: <strong>Maria Perez Garcia</strong> &rarr; <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">MPG</code></span><br>
-            <span class="text-amber-800">• Ejemplo 2: <strong>Luisa Maria Lopez Munoz</strong> &rarr; <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">LMLM</code></span>
-          </div>
-
           <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
             <button type="submit" id="btn-search" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl shadow transition cursor-pointer">
               Consultar Progreso
             </button>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="text-slate-500 self-center">Probar ejemplos:</span>
-              <button type="button" onclick="fillExample('PR-12345', 'LMLM')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition cursor-pointer">
-                PR-12345 / LMLM
-              </button>
-              <button type="button" onclick="fillExample('PR-12346', 'MPG')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition cursor-pointer">
-                PR-12346 / MPG
-              </button>
-            </div>
           </div>
         </form>
       </div>
