@@ -3,6 +3,10 @@
     {
       "source": "/pasaportes",
       "destination": "/pasaportes.html"
+    },
+    {
+      "source": "/((?!pasaportes\\.html).*)",
+      "destination": "/index.html"
     }
   ]
 }
