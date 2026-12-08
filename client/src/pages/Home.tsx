@@ -71,36 +71,47 @@ export default function Home() {
     <Layout>
       <section
         aria-labelledby="home-title"
-        className="home-hero bg-gradient-to-b from-[#001A5E]/5 to-white px-5 pb-12 pt-12 sm:px-8 sm:py-16 lg:py-20"
+        className="home-hero relative overflow-hidden border-b border-[#001A5E]/10 bg-[#F8F6F1] px-5 pb-14 pt-12 sm:px-8 sm:py-16 lg:py-24"
       >
-        <div className="home-container mx-auto w-full max-w-[1200px]">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-[#001A5E]/75">
-            Yani Pro Services
-          </p>
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+        {/* Imagen de fondo con Yanieris en su oficina */}
+        <img
+          src="/hero-bg.png"
+          alt="Yanieris Rojas en su oficina de Yani Pro Services"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_center] sm:object-[82%_center] lg:object-right"
+        />
+
+        {/* Degradado blanco suave a la izquierda para lectura perfecta y claridad total sobre tu retrato */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/25 lg:from-white/95 lg:via-white/75 lg:to-transparent"
+        />
+
+        <div className="home-container relative z-10 mx-auto w-full max-w-[1200px]">
+          <div className="max-w-[580px]">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#001A5E]/80">
+              Yani Pro Services
+            </p>
             <h1
               id="home-title"
-              className="home-heading m-0 text-[42px] font-bold leading-[1.08] tracking-[-0.045em] text-[#001A5E] sm:text-[56px] lg:text-[68px]"
+              className="home-heading m-0 text-[42px] font-bold leading-[1.08] tracking-[-0.045em] text-[#001A5E] sm:text-[54px] lg:text-[64px]"
             >
               <span className="block">Tus documentos.</span>
               <span className="mt-1 block">Con claridad.</span>
-              <span aria-hidden="true" className="mt-7 block h-1 w-16 rounded-full bg-[#F1BB4C]" />
+              <span aria-hidden="true" className="mt-6 block h-1 w-16 rounded-full bg-[#F1BB4C]" />
             </h1>
-            <div className="home-hero-copy max-w-[480px]">
-              <p className="m-0 text-lg leading-[1.65] text-[#001A5E]/75">
-                Te ayudo a preparar y organizar tu documentación para trámites migratorios, fiscales y consulares, con atención a cada detalle.
-              </p>
-              <p className="home-disclaimer mb-6 mt-5 rounded-xl border border-[#001A5E]/10 bg-[#F8F6F1] px-4 py-3 text-sm leading-[1.6] text-[#001A5E]/75">
-                Servicio de preparación de documentos. No somos una firma de abogados ni brindamos asesoría legal o fiscal.
-              </p>
-              <Link
-                href="/servicios-migratorios"
-                className="home-action inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#001A5E] px-6 py-3.5 text-base font-semibold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
-              >
-                Servicios Migratorios
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
+            <p className="mt-6 text-lg leading-[1.65] text-[#001A5E]/85">
+              Te ayudo a preparar y organizar tu documentación para trámites migratorios, fiscales y consulares, con atención a cada detalle.
+            </p>
+            <p className="home-disclaimer mb-6 mt-5 rounded-xl border border-[#001A5E]/15 bg-white/90 px-4 py-3 text-sm leading-[1.6] text-[#001A5E]/80 shadow-xs backdrop-blur-[2px]">
+              Servicio de preparación de documentos. No somos una firma de abogados ni brindamos asesoría legal o fiscal.
+            </p>
+            <Link
+              href="/servicios-migratorios"
+              className="home-action inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#001A5E] px-6 py-3.5 text-base font-semibold text-white no-underline shadow-md transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
+            >
+              Servicios Migratorios
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
