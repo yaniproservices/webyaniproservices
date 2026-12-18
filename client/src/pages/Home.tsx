@@ -172,42 +172,4 @@ export default function Home() {
         <div className="home-container mx-auto w-full max-w-[1200px]">
           <div className="home-digital-panel grid grid-cols-1 gap-6 rounded-[24px] border border-[#001A5E]/10 bg-[#F8F6F1] p-6 sm:p-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12 lg:p-10">
             <div>
-              <p className="home-digital-name m-0 text-[28px] font-bold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">Yani Digital</p>
-            </div>
-            <div className="lg:border-l lg:border-[#F1BB4C] lg:pl-10">
-              <h2 id="home-digital-title" className="home-heading mb-4 max-w-[550px] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">Identidad Visual para Negocios</h2>
-              <a href="https://www.digitalyani.com" target="_blank" rel="noopener noreferrer" className="home-text-link inline-flex min-h-11 items-center gap-3 text-base font-semibold text-[#001A5E] no-underline underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E]">
-                Conoce Yani Digital
-                <ArrowUpRight size={19} aria-hidden="true" />
-                <span className="sr-only"> (se abre en una nueva pestaña)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <ClientsCounterSection />
-
-      <section aria-labelledby="home-testimonials-title" className="home-testimonials bg-white px-5 py-10 sm:px-8 sm:py-12">
-        <div className="home-container mx-auto w-full max-w-[1200px]">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#001A5E]/75">Opiniones en Google</p>
-              <h2 id="home-testimonials-title" className="m-0 text-[28px] font-bold leading-[1.2] text-[#001A5E] sm:text-[32px]">Lo que dicen mis clientes</h2>
-            </div>
-            <a
-              href="https://g.page/r/CQF3z4f3ky0oECE/review"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#001A5E] px-6 py-3.5 text-sm font-bold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg sm:w-auto"
-            >
-              Opinar en Google
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="elfsight-app-25159b84-5075-48ae-ae97-70baf7794754" data-elfsight-app-lazy />
-        </div>
-      </section>
-    </Layout>
-  );
-}
+              <p className="home-digital-name m-0 text-[28px] font-bold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">
