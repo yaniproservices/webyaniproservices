@@ -199,13 +199,24 @@ export default function Home() {
               <div className="max-w-[640px]">
                 <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#001A5E]/75">Testimonios</p>
                 <h2 id="home-testimonials-title" className="mb-3 text-[28px] font-bold leading-[1.2] text-[#001A5E] sm:text-[32px]">Lo que dicen mis clientes</h2>
-                <p className="m-0 text-base leading-[1.65] text-[#001A5E]/75">Testimonios reales de personas que confiaron en mí para resolver sus trámites migratorios.</p>
+                <p className="m-0 text-base leading-[1.65] text-[#001A5E]/75">Testimonios reales de personas que confiaron en mí para resolver sus trámites migratorios. ¿Ya completaste tu trámite conmigo? Déjame tu opinión en Google.</p>
               </div>
             </div>
-            <Link href="/testimonios" className="home-testimonials-action inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#001A5E] px-6 py-3.5 text-sm font-bold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto">
-              Ver testimonios
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto">
+              <Link href="/testimonios" className="home-testimonials-action inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#001A5E] px-6 py-3.5 text-sm font-bold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none">
+                Ver testimonios
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a
+                href="https://g.page/r/CQF3z4f3ky0oECE/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#001A5E]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#001A5E] no-underline transition-[transform,box-shadow,border-color] duration-200 hover:border-[#F1BB4C] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E]"
+              >
+                Opinar en Google
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
