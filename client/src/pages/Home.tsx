@@ -2,13 +2,6 @@ import { Link } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
-  Calculator,
-  FileText,
-  Globe,
-  Languages,
-  Scale,
-  Stamp,
   Star,
 } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -16,49 +9,56 @@ import ClientsCounterSection from "@/components/ClientsCounterSection";
 
 const services = [
   {
-    icon: FileText,
+    image: "/service-uscis.png",
+    alt: "Migratorio USCIS - Yani Pro Services",
     title: "Migratorio USCIS",
     description:
       "Preparación de formularios, peticiones familiares, ajuste de estatus, permisos de trabajo y más.",
     href: "/migratorio-uscis",
   },
   {
-    icon: Globe,
+    image: "/service-espana.png",
+    alt: "Extranjería España - Yani Pro Services",
     title: "Extranjería España",
     description:
       "Trámites de nacionalidad, residencia, arraigo y gestiones ante el consulado español.",
     href: "/extranjeria-espana",
   },
   {
-    icon: Building2,
+    image: "/service-cuba.png",
+    alt: "Consulado Cubano - Yani Pro Services",
     title: "Consulado Cubano",
     description:
       "Gestiones consulares en Washington: pasaportes, poderes, legalizaciones y otros trámites.",
     href: "/consulado-cubano",
   },
   {
-    icon: Calculator,
+    image: "/service-taxes.png",
+    alt: "Taxes - Yani Pro Services",
     title: "Taxes",
     description:
       "Preparación de impuestos personales y de negocio. Sin estrés, sin enredos y reclamando lo que te corresponde.",
     href: "/taxes",
   },
   {
-    icon: Scale,
+    image: "/service-mociones.png",
+    alt: "Mociones Pro Se - Yani Pro Services",
     title: "Mociones Pro Se",
     description:
       "Preparación y organización de documentación para quienes se representan a sí mismos. Tú decides, yo te ayudo a presentarlo bien.",
     href: "/mociones-pro-se",
   },
   {
-    icon: Stamp,
+    image: "/service-notary.png",
+    alt: "Notary Public & Apostillas - Yani Pro Services",
     title: "Notary Public & Apostillas",
     description:
       "Notarización de documentos y apostillas de La Haya para validez legal internacional.",
     href: "/notary-public",
   },
   {
-    icon: Languages,
+    image: "/service-traduccion.png",
+    alt: "Traducción Certificada ATA - Yani Pro Services",
     title: "Traducción Certificada ATA",
     description:
       "Traducciones certificadas para USCIS y trámites migratorios. Incluye declaración jurada del traductor aceptada por agencias federales.",
@@ -133,31 +133,35 @@ export default function Home() {
             </p>
           </div>
           <div className="home-services-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <Link
-                  key={service.href}
-                  href={service.href}
-                  className="home-service-card group flex h-full flex-col rounded-[24px] border border-[#001A5E]/10 bg-[#F8F6F1] p-6 text-[#001A5E] no-underline transition-[transform,box-shadow,border-color] duration-200 hover:border-[#F1BB4C] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none sm:p-8"
-                >
-                  <div className="mb-5 flex items-start justify-between gap-4">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F1BB4C]/20 text-[#001A5E]">
-                      <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                    <span aria-hidden="true" className="text-3xl font-bold leading-none text-[#F1BB4C]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+            {services.map((service, index) => (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="home-service-card group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#001A5E]/10 bg-[#F8F6F1] text-[#001A5E] no-underline transition-[transform,box-shadow,border-color] duration-200 hover:border-[#F1BB4C] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                <div className="relative h-48 w-full overflow-hidden bg-[#001A5E]/5">
+                  <img
+                    src={service.image}
+                    alt={service.alt}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-4 top-4 rounded-xl bg-white/95 px-2.5 py-1 text-lg font-bold leading-none text-[#001A5E] shadow-sm backdrop-blur-[2px]"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <h3 className="mb-3 text-xl font-bold text-[#001A5E]">{service.title}</h3>
                   <p className="mb-5 text-base leading-[1.65] text-[#001A5E]/75">{service.description}</p>
                   <span className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#001A5E] underline-offset-4 group-hover:underline">
                     Ver más
                     <ArrowRight size={16} aria-hidden="true" />
                   </span>
-                </Link>
-              );
-            })}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
