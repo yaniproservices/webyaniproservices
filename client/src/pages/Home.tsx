@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
-  Star,
 } from "lucide-react";
 import Layout from "@/components/Layout";
 import ClientsCounterSection from "@/components/ClientsCounterSection";
@@ -191,33 +190,22 @@ export default function Home() {
 
       <section aria-labelledby="home-testimonials-title" className="home-testimonials bg-white px-5 py-10 sm:px-8 sm:py-12">
         <div className="home-container mx-auto w-full max-w-[1200px]">
-          <div className="home-testimonials-panel flex flex-col gap-6 rounded-[24px] border border-[#001A5E]/10 bg-[#F8F6F1] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:p-10">
-            <div className="flex items-start gap-5">
-              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F1BB4C]/20 text-[#001A5E] sm:inline-flex">
-                <Star size={28} strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <div className="max-w-[640px]">
-                <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#001A5E]/75">Testimonios</p>
-                <h2 id="home-testimonials-title" className="mb-3 text-[28px] font-bold leading-[1.2] text-[#001A5E] sm:text-[32px]">Lo que dicen mis clientes</h2>
-                <p className="m-0 text-base leading-[1.65] text-[#001A5E]/75">Testimonios reales de personas que confiaron en mí para resolver sus trámites migratorios. ¿Ya completaste tu trámite conmigo? Déjame tu opinión en Google.</p>
-              </div>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#001A5E]/75">Opiniones en Google</p>
+              <h2 id="home-testimonials-title" className="m-0 text-[28px] font-bold leading-[1.2] text-[#001A5E] sm:text-[32px]">Lo que dicen mis clientes</h2>
             </div>
-            <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto">
-              <Link href="/testimonios" className="home-testimonials-action inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#001A5E] px-6 py-3.5 text-sm font-bold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none">
-                Ver testimonios
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <a
-                href="https://g.page/r/CQF3z4f3ky0oECE/review"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#001A5E]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#001A5E] no-underline transition-[transform,box-shadow,border-color] duration-200 hover:border-[#F1BB4C] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E]"
-              >
-                Opinar en Google
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            </div>
+            <a
+              href="https://g.page/r/CQF3z4f3ky0oECE/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#001A5E] px-6 py-3.5 text-sm font-bold text-white no-underline transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#092A78] hover:shadow-lg sm:w-auto"
+            >
+              Opinar en Google
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </div>
+          <div className="elfsight-app-25159b84-5075-48ae-ae97-70baf7794754" data-elfsight-app-lazy />
         </div>
       </section>
     </Layout>
