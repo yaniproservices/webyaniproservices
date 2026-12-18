@@ -172,4 +172,27 @@ export default function Home() {
         <div className="home-container mx-auto w-full max-w-[1200px]">
           <div className="home-digital-panel grid grid-cols-1 gap-6 rounded-[24px] border border-[#001A5E]/10 bg-[#F8F6F1] p-6 sm:p-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12 lg:p-10">
             <div>
-              <p className="home-digital-name m-0 text-[28px] font-bold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">
+              <p className="home-digital-name m-0 text-[28px] font-bold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">Yani Digital</p>
+            </div>
+            <div className="lg:border-l lg:border-[#F1BB4C] lg:pl-10">
+              <h2 id="home-digital-title" className="home-heading mb-4 max-w-[550px] text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#001A5E] sm:text-[32px]">Identidad Visual para Negocios</h2>
+              <a href="https://www.digitalyani.com" target="_blank" rel="noopener noreferrer" className="home-text-link inline-flex min-h-11 items-center gap-3 text-base font-semibold text-[#001A5E] no-underline underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#001A5E]">
+                Conoce Yani Digital
+                <ArrowUpRight size={19} aria-hidden="true" />
+                <span className="sr-only"> (se abre en una nueva pestaña)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ClientsCounterSection />
+
+      <section aria-label="Opiniones en Google" className="home-testimonials bg-white px-5 py-10 sm:px-8 sm:py-12">
+        <div className="home-container mx-auto w-full max-w-[1200px]">
+          <div className="elfsight-app-25159b84-5075-48ae-ae97-70baf7794754" data-elfsight-app-lazy />
+        </div>
+      </section>
+    </Layout>
+  );
+}
