@@ -6,6 +6,11 @@ import { trpc } from "@/lib/trpc";
 
 const WHATSAPP_URL = "https://wa.me/14323161650?text=Hola%20Yani%2C%20necesito%20ayuda%20con%20mi%20acceso%20para%20firmar%20documentos.";
 
+// 👇 Aquí agregas cada PIN de 5 dígitos con su enlace directo de firma
+const DIRECT_LINKS: Record<string, string> = {
+  "48291": "https://tramites.opapeleo.com/es/doc/1798497101323864180",
+};
+
 export default function FirmaAccess() {
   const [, navigate] = useLocation();
   const [accessCode, setAccessCode] = useState("");
@@ -28,6 +33,13 @@ export default function FirmaAccess() {
     event.preventDefault();
     setError("");
     const normalized = accessCode.trim().toUpperCase();
+
+    // Si el PIN está en la lista de enlaces directos, redirige de inmediato
+    if (DIRECT_LINKS[normalized]) {
+      window.location.href = DIRECT_LINKS[normalized];
+      return;
+    }
+
     try {
       const result = await resolveCode.mutateAsync({ accessCode: normalized });
       sessionStorage.setItem(`firma-code:${result.token}`, normalized);
