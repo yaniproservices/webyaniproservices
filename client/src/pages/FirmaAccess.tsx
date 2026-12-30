@@ -7,8 +7,7 @@ import { trpc } from "@/lib/trpc";
 const WHATSAPP_URL = "https://wa.me/14323161650?text=Hola%20Yani%2C%20necesito%20ayuda%20con%20mi%20acceso%20para%20firmar%20documentos.";
 
 // 👇 Aquí agregas cada PIN de 5 dígitos con su enlace directo de firma
-  const DIRECT_LINKS: Record<string, string> = {
-  "73915": "https://tramites.opapeleo.com/es/doc/1798594101360919820",
+const DIRECT_LINKS: Record<string, string> = {
 };
 
 export default function FirmaAccess() {
