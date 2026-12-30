@@ -8,6 +8,7 @@ const WHATSAPP_URL = "https://wa.me/14323161650?text=Hola%20Yani%2C%20necesito%2
 
 // 👇 Aquí agregas cada PIN de 5 dígitos con su enlace directo de firma
   const DIRECT_LINKS: Record<string, string> = {
+  "73915": "https://tramites.opapeleo.com/es/doc/1798594101360919820",
 };
 
 export default function FirmaAccess() {
